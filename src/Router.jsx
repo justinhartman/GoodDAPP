@@ -1,7 +1,8 @@
 // @flow
 import React from 'react'
-import { createNavigator, SwitchRouter } from '@react-navigation/core'
+import { createNavigator, StackRouter } from '@react-navigation/core'
 import { Portal } from 'react-native-paper'
+import { NavigationContainer } from '@react-navigation/native'
 
 import AddWebApp from './components/common/view/AddWebApp'
 import Blurred from './components/common/view/Blurred'
@@ -12,7 +13,6 @@ import ExportWallet from './components/backupWallet/ExportWalletData'
 import AppNavigation from './components/appNavigation/AppNavigation'
 import AppSwitch from './components/appSwitch/AppSwitch'
 
-import createApp from './lib/utils/createAppContainer'
 import { navigationConfig } from './components/appNavigation/navigationConfig'
 import useNavigationStateHandler from './lib/hooks/useNavigationStateHandler'
 
@@ -22,7 +22,7 @@ import Config from './config/config'
 
 const AppNavigator = createNavigator(
   AppSwitch,
-  SwitchRouter(
+  StackRouter(
     {
       About,
       BackupWallet,
@@ -37,8 +37,6 @@ const AppNavigator = createNavigator(
   navigationConfig,
 )
 
-const RouterWrapper = createApp(AppNavigator)
-
 const Router = () => {
   // clear the active dialog state when the route is changing to prevent infinite blurred background
   // for example: when pressing browser history back button while feed card is opened - the route will be changed, but dialogData is still inside undux store
@@ -50,7 +48,9 @@ const Router = () => {
       <Portal.Host>
         <Blurred whenDialog>
           <VerificationContextProvider>
-            <RouterWrapper onNavigationStateChange={navigationStateHandler} />
+            <NavigationContainer onStateChange={navigationStateHandler}>
+              <AppNavigator />
+            </NavigationContainer>
           </VerificationContextProvider>
         </Blurred>
       </Portal.Host>

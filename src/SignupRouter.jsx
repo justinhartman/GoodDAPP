@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react'
 import { createSwitchNavigator } from '@react-navigation/core'
+import { NavigationContainer } from '@react-navigation/native'
 import Config from './config/config'
 
-import createAppContainer from './lib/utils/createAppContainer'
 import useNavigationStateHandler from './lib/hooks/useNavigationStateHandler'
 import logger from './lib/logger/js-logger'
 
@@ -30,20 +30,22 @@ const generateRouter = () => {
   const router = createSwitchNavigator(routes, { initialRouteName })
 
   log.debug('Generated signup router', { enableSelfCustody, initialRouteName })
-  return createAppContainer(router)
+  return router
 }
 
 const Router = () => {
   const navigationStateHandler = useNavigationStateHandler()
 
   // will exec once during first render
-  const RouterWrapper = useMemo(generateRouter, [])
+  const Navigator = useMemo(generateRouter, [])
 
   return (
     <>
       <Blurred whenDialog>
         <AuthContextProvider>
-          <RouterWrapper onNavigationStateChange={navigationStateHandler} />
+          <NavigationContainer onStateChange={navigationStateHandler}>
+            <Navigator />
+          </NavigationContainer>
         </AuthContextProvider>
       </Blurred>
     </>

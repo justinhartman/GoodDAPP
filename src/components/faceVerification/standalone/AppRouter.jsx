@@ -2,13 +2,13 @@ import React, { useEffect } from 'react'
 import { Portal } from 'react-native-paper'
 import { usePostHog } from 'posthog-react-native'
 
+import { NavigationContainer } from '@react-navigation/native'
 import { FaceVerification, FaceVerificationError, FaceVerificationIntro } from '..'
 import logger from '../../../lib/logger/js-logger'
 import { withNavigationOptions } from '../../../lib/utils/navigation'
 import { createStackNavigator } from '../../appNavigation/stackNavigation'
 
 import { initAnalytics, setPostHog } from '../../../lib/analytics/analytics'
-import createAppContainer from '../../../lib/utils/createAppContainer'
 import Blurred from '../../common/view/Blurred'
 import Splash from '../../../components/splash/Splash'
 import { VerificationContextProvider } from '../context/VerificationContext'
@@ -39,13 +39,19 @@ const FVFlowScreens = withNavigationOptions({
 
 // will exec once during first render
 const RouterWrapper = React.lazy(async () => {
-  const router = createStackNavigator(FVFlowScreens, {})
-  const container = createAppContainer(router)
+  const Navigator = createStackNavigator(FVFlowScreens, {})
 
   log.debug('Generated fv router')
 
   await initAnalytics({ fvflow: true })
-  return { default: container }
+
+  const Container = () => (
+    <NavigationContainer>
+      <Navigator />
+    </NavigationContainer>
+  )
+
+  return { default: Container }
 })
 
 const Router = () => {
