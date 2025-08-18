@@ -6726,7 +6726,9 @@ __metadata:
     "@react-native-firebase/analytics": 16.7
     "@react-native-firebase/app": ^12.8.0
     "@react-native-google-signin/google-signin": ^13.2.0
-    "@react-navigation/core": ^3.5.1
+    "@react-navigation/core": 5.16.1
+    "@react-navigation/native": 5.9.8
+    "@react-navigation/stack": 5.14.9
     "@sentry/browser": ^7.86.0
     "@sentry/react-native": 5.17.0
     "@sentry/vite-plugin": ^2.10.3
@@ -9901,17 +9903,59 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-navigation/core@npm:^3.5.1":
-  version: 3.7.9
-  resolution: "@react-navigation/core@npm:3.7.9"
+"@react-navigation/core@npm:5.16.1, @react-navigation/core@npm:^5.16.1":
+  version: 5.16.1
+  resolution: "@react-navigation/core@npm:5.16.1"
   dependencies:
-    hoist-non-react-statics: ^3.3.2
-    path-to-regexp: ^1.8.0
+    "@react-navigation/routers": ^5.7.4
+    escape-string-regexp: ^4.0.0
+    nanoid: ^3.1.15
     query-string: ^6.13.6
     react-is: ^16.13.0
   peerDependencies:
     react: "*"
-  checksum: 8be92b9fa06b75622343fcbfa28987d4c2ca8daf0334f3f8c1d741016b8d427eaadf1551ccc3942f296615f38dfd5eb3dfaddd80ebcf1f56e55b7402fde703bd
+  checksum: 447ce734d54d74498e8bd4dc54c0e04ed5c61130784c2a1173fb2b3560daa1e79fc9002b3d2c3d2d7ebd668350e0516e70b98eef12c1d583a3d2a2fb1cd17d0f
+  languageName: node
+  linkType: hard
+
+"@react-navigation/native@npm:5.9.8":
+  version: 5.9.8
+  resolution: "@react-navigation/native@npm:5.9.8"
+  dependencies:
+    "@react-navigation/core": ^5.16.1
+    escape-string-regexp: ^4.0.0
+    nanoid: ^3.1.15
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: ce3fea764091dd69510fae825ade0de8e534a7f6aec0d9c15813e5a3acae62d8622e508ae9862ed694635f2e459c8451202c5bb14188791c23af331c0bc3a506
+  languageName: node
+  linkType: hard
+
+"@react-navigation/routers@npm:^5.7.4":
+  version: 5.7.4
+  resolution: "@react-navigation/routers@npm:5.7.4"
+  dependencies:
+    nanoid: ^3.1.15
+  checksum: a51d5e02464682fccbba5fd542eb55e5f486f1c3081e57e26e552b7621a40ac9985f1755d8de664bc5165e461b9eaeb99f995308a8459877e7449dfb226d9e40
+  languageName: node
+  linkType: hard
+
+"@react-navigation/stack@npm:5.14.9":
+  version: 5.14.9
+  resolution: "@react-navigation/stack@npm:5.14.9"
+  dependencies:
+    color: ^3.1.3
+    react-native-iphone-x-helper: ^1.3.0
+  peerDependencies:
+    "@react-native-community/masked-view": ">= 0.1.0"
+    "@react-navigation/native": ^5.0.5
+    react: "*"
+    react-native: "*"
+    react-native-gesture-handler: ">= 1.0.0"
+    react-native-safe-area-context: ">= 0.6.0"
+    react-native-screens: ">= 2.0.0-alpha.0 || >= 2.0.0-beta.0 || >= 2.0.0"
+  checksum: 009cce8dd996b159ccbcf2552f39085112d37146026957c2f8301ce7414f44e4349c678395ca959a92ea98439eb6653a3e1befe44794a40524abceb5acb9ede5
   languageName: node
   linkType: hard
 
@@ -21693,7 +21737,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"color@npm:^3.0.0, color@npm:^3.1.2":
+"color@npm:^3.0.0, color@npm:^3.1.2, color@npm:^3.1.3":
   version: 3.2.1
   resolution: "color@npm:3.2.1"
   dependencies:
@@ -36750,6 +36794,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"nanoid@npm:^3.1.15":
+  version: 3.3.11
+  resolution: "nanoid@npm:3.3.11"
+  bin:
+    nanoid: bin/nanoid.cjs
+  checksum: 3be20d8866a57a6b6d218e82549711c8352ed969f9ab3c45379da28f405363ad4c9aeb0b39e9abc101a529ca65a72ff9502b00bf74a912c4b64a9d62dfd26c29
+  languageName: node
+  linkType: hard
+
 "nanoid@npm:^3.1.20, nanoid@npm:^3.3.7":
   version: 3.3.7
   resolution: "nanoid@npm:3.3.7"
@@ -38910,15 +38963,6 @@ __metadata:
   version: 2.2.1
   resolution: "path-to-regexp@npm:2.2.1"
   checksum: b921a74e7576e25b06ad1635abf7e8125a29220d2efc2b71d74b9591f24a27e6f09078fa9a1b27516a097ea0637b7cab79d19b83d7f36a8ef3ef5422770e89d9
-  languageName: node
-  linkType: hard
-
-"path-to-regexp@npm:^1.8.0":
-  version: 1.8.0
-  resolution: "path-to-regexp@npm:1.8.0"
-  dependencies:
-    isarray: 0.0.1
-  checksum: 709f6f083c0552514ef4780cb2e7e4cf49b0cc89a97439f2b7cc69a608982b7690fb5d1720a7473a59806508fc2dae0be751ba49f495ecf89fd8fbc62abccbcd
   languageName: node
   linkType: hard
 
@@ -41597,7 +41641,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-iphone-x-helper@npm:^1.0.3":
+"react-native-iphone-x-helper@npm:^1.0.3, react-native-iphone-x-helper@npm:^1.3.0":
   version: 1.3.1
   resolution: "react-native-iphone-x-helper@npm:1.3.1"
   peerDependencies:
