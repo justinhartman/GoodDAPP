@@ -4406,7 +4406,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.1.2, @babel/runtime@npm:^7.11.2, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.17.2, @babel/runtime@npm:^7.17.9, @babel/runtime@npm:^7.21.0, @babel/runtime@npm:^7.3.4, @babel/runtime@npm:^7.4.4, @babel/runtime@npm:^7.8.4":
+"@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.11.2, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.17.2, @babel/runtime@npm:^7.17.9, @babel/runtime@npm:^7.21.0, @babel/runtime@npm:^7.3.4, @babel/runtime@npm:^7.4.4, @babel/runtime@npm:^7.8.4":
   version: 7.21.0
   resolution: "@babel/runtime@npm:7.21.0"
   dependencies:
@@ -6727,7 +6727,6 @@ __metadata:
     "@react-native-firebase/app": ^12.8.0
     "@react-native-google-signin/google-signin": ^13.2.0
     "@react-navigation/core": ^3.5.1
-    "@react-navigation/web": ^1.0.0-alpha.9
     "@sentry/browser": ^7.86.0
     "@sentry/react-native": 5.17.0
     "@sentry/vite-plugin": ^2.10.3
@@ -6924,8 +6923,6 @@ __metadata:
     react-native-web-webview: ^1.0.2
     react-native-webview: ^12.0.2
     react-native-webview-crypto: ^0.0.25
-    react-navigation: ^4.0.10
-    react-navigation-stack: ^1.10.3
     react-phone-number-input: ^3.2.23
     react-qr-reader-es6: ^2.2.1-2
     react-scripts: ^4.0.3
@@ -9904,7 +9901,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-navigation/core@npm:^3.5.1, @react-navigation/core@npm:^3.7.9":
+"@react-navigation/core@npm:^3.5.1":
   version: 3.7.9
   resolution: "@react-navigation/core@npm:3.7.9"
   dependencies:
@@ -9915,30 +9912,6 @@ __metadata:
   peerDependencies:
     react: "*"
   checksum: 8be92b9fa06b75622343fcbfa28987d4c2ca8daf0334f3f8c1d741016b8d427eaadf1551ccc3942f296615f38dfd5eb3dfaddd80ebcf1f56e55b7402fde703bd
-  languageName: node
-  linkType: hard
-
-"@react-navigation/native@npm:^3.8.4":
-  version: 3.8.4
-  resolution: "@react-navigation/native@npm:3.8.4"
-  dependencies:
-    hoist-non-react-statics: ^3.3.2
-    react-native-safe-area-view: ^0.14.9
-  checksum: 27e6e12de702b87780c26c85fbb7c2b8d17ecc249d31ce8595a13d59af83f30fd71333db30c414e5f27b735dcac1f68de677581ae7fc07584f914f80dc67409b
-  languageName: node
-  linkType: hard
-
-"@react-navigation/web@npm:^1.0.0-alpha.9":
-  version: 1.0.0-alpha.9
-  resolution: "@react-navigation/web@npm:1.0.0-alpha.9"
-  dependencies:
-    history: ^4.7.2
-    query-string: ^6.2.0
-  peerDependencies:
-    "@react-navigation/core": ^3.0.0-alpha.13
-    react: "*"
-    react-dom: "*"
-  checksum: 26789147438b812e7d6ad0e5f9016fa2081e26d2fe2d98fe8172bd1c75f3beaac1a98f47295a2820b21cf0a6282497cf093257f98af3acdce0c0ff78ca0e95be
   languageName: node
   linkType: hard
 
@@ -29384,20 +29357,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"history@npm:^4.7.2":
-  version: 4.10.1
-  resolution: "history@npm:4.10.1"
-  dependencies:
-    "@babel/runtime": ^7.1.2
-    loose-envify: ^1.2.0
-    resolve-pathname: ^3.0.0
-    tiny-invariant: ^1.0.2
-    tiny-warning: ^1.0.0
-    value-equal: ^1.0.1
-  checksum: addd84bc4683929bae4400419b5af132ff4e4e9b311a0d4e224579ea8e184a6b80d7f72c55927e4fa117f69076a9e47ce082d8d0b422f1a9ddac7991490ca1d0
-  languageName: node
-  linkType: hard
-
 "hmac-drbg@npm:^1.0.1":
   version: 1.0.1
   resolution: "hmac-drbg@npm:1.0.1"
@@ -34777,7 +34736,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"loose-envify@npm:^1.0.0, loose-envify@npm:^1.1.0, loose-envify@npm:^1.2.0, loose-envify@npm:^1.3.1, loose-envify@npm:^1.4.0":
+"loose-envify@npm:^1.0.0, loose-envify@npm:^1.1.0, loose-envify@npm:^1.3.1, loose-envify@npm:^1.4.0":
   version: 1.4.0
   resolution: "loose-envify@npm:1.4.0"
   dependencies:
@@ -40956,7 +40915,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"query-string@npm:^6.13.5, query-string@npm:^6.13.6, query-string@npm:^6.2.0":
+"query-string@npm:^6.13.5, query-string@npm:^6.13.6":
   version: 6.14.1
   resolution: "query-string@npm:6.14.1"
   dependencies:
@@ -42343,34 +42302,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-navigation-stack@npm:^1.10.3":
-  version: 1.10.3
-  resolution: "react-navigation-stack@npm:1.10.3"
-  dependencies:
-    prop-types: ^15.7.2
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-    react-native-gesture-handler: ^1.0.0
-    react-native-screens: ^1.0.0 || ^1.0.0-alpha
-    react-navigation: ^4.0.7
-  checksum: 6972861c4c41dd0bba5e5472259813fde838c153484bfaba2f1d098c94cf6018b7423e8f9d890ce848db055c461b8f7827882f8d759e3ae27ec27239819b2ef9
-  languageName: node
-  linkType: hard
-
-"react-navigation@npm:^4.0.10":
-  version: 4.4.4
-  resolution: "react-navigation@npm:4.4.4"
-  dependencies:
-    "@react-navigation/core": ^3.7.9
-    "@react-navigation/native": ^3.8.4
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-  checksum: 381a3f846d3e0b71b91e15df854640524190cacdac39560524c5bf1ce2f9248652a4accbaf9695fa11f304dc7bbd13b2f5fdc022d1e7c1968c1a21c278613134
-  languageName: node
-  linkType: hard
-
 "react-number-format@npm:^5.1.1":
   version: 5.4.1
   resolution: "react-number-format@npm:5.4.1"
@@ -43480,13 +43411,6 @@ __metadata:
   dependencies:
     value-or-function: ^3.0.0
   checksum: 437813d9418b49e52c367b980b6b48b3ea1ea39105aac97c39f104724abb6cda224ed92ebf12499cf00993589d38c8195eb2be730d0ba8b45df9bdf7cec65b33
-  languageName: node
-  linkType: hard
-
-"resolve-pathname@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "resolve-pathname@npm:3.0.0"
-  checksum: 6147241ba42c423dbe83cb067a2b4af4f60908c3af57e1ea567729cc71416c089737fe2a73e9e79e7a60f00f66c91e4b45ad0d37cd4be2d43fec44963ef14368
   languageName: node
   linkType: hard
 
@@ -46968,13 +46892,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tiny-invariant@npm:^1.0.2":
-  version: 1.2.0
-  resolution: "tiny-invariant@npm:1.2.0"
-  checksum: e09a718a7c4a499ba592cdac61f015d87427a0867ca07f50c11fd9b623f90cdba18937b515d4a5e4f43dac92370498d7bdaee0d0e7a377a61095e02c4a92eade
-  languageName: node
-  linkType: hard
-
 "tiny-invariant@npm:^1.1.0":
   version: 1.3.3
   resolution: "tiny-invariant@npm:1.3.3"
@@ -47007,13 +46924,6 @@ __metadata:
   version: 0.2.1
   resolution: "tiny-queue@npm:0.2.1"
   checksum: 9fb00beb47da966cc9296af5049077a656f6111ffb5a20b38a068659b30d8459f8f80b7bcf938e15547c321ecb7da8d001f38c2c847c0492633ae3b69550a4df
-  languageName: node
-  linkType: hard
-
-"tiny-warning@npm:^1.0.0":
-  version: 1.0.3
-  resolution: "tiny-warning@npm:1.0.3"
-  checksum: da62c4acac565902f0624b123eed6dd3509bc9a8d30c06e017104bedcf5d35810da8ff72864400ad19c5c7806fc0a8323c68baf3e326af7cb7d969f846100d71
   languageName: node
   linkType: hard
 
@@ -48946,13 +48856,6 @@ __metadata:
     react:
       optional: true
   checksum: cce2d9212aac9fc4bdeba2d381188cc831cfe8d2d03039024cfcd58ba1801f2a5b14d01c2bb21a2c9f12046d2ede64f1dd887175185f39bee553677a35592c30
-  languageName: node
-  linkType: hard
-
-"value-equal@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "value-equal@npm:1.0.1"
-  checksum: bb7ae1facc76b5cf8071aeb6c13d284d023fdb370478d10a5d64508e0e6e53bb459c4bbe34258df29d82e6f561f874f0105eba38de0e61fe9edd0bdce07a77a2
   languageName: node
   linkType: hard
 
