@@ -1,7 +1,6 @@
 /* eslint-disable prettier/prettier */
 import React from 'react'
-import { createSwitchNavigator } from '@react-navigation/core'
-import { createBrowserApp } from '@react-navigation/web'
+import { NavigationContainer } from '@react-navigation/native'
 import * as libShare from '../../../../lib/share'
 import { withThemeAndLocalizationProvider } from '../../../../__tests__/__util__'
 
@@ -23,18 +22,43 @@ const withContainer = Component => props => {
   return <WrappedComponent {...props} />
 }
 
-export const getWebRouterComponentWithRoutes = routes => {
-  const AppNavigator = createSwitchNavigator(routes)
-  class AppNavigation extends React.Component<AppNavigationProps, AppNavigationState> {
-    static router = AppNavigator.router
-
-    static navigationOptions = AppNavigator.navigationOptions
-
-    render() {
-      return <AppNavigator navigation={this.props.navigation} screenProps={{ routes }} />
+export const createStackNavigator = () => {
+  const Navigator = ({ children }) => <>{children}</>
+  const Screen = ({ component: Component, children, ...rest }) => {
+    const navigation = {
+      navigate: jest.fn(),
+      goBack: jest.fn(),
+      setParams: jest.fn(),
+      setOptions: jest.fn(),
+      dispatch: jest.fn(),
     }
+    if (Component) {
+      const Comp = Component
+      return <Comp {...rest} navigation={navigation} />
+    }
+    return typeof children === 'function' ? children({ navigation }) : children
   }
-  return withContainer(createBrowserApp(createSwitchNavigator({ AppNavigation })))
+  return { Navigator, Screen }
+}
+
+export const getWebRouterComponentWithRoutes = routes => {
+  const Stack = createStackNavigator()
+
+  const AppNavigation = () => (
+    <Stack.Navigator>
+      {Object.entries(routes).map(([name, Component]) => (
+        <Stack.Screen key={name} name={name} component={Component} />
+      ))}
+    </Stack.Navigator>
+  )
+
+  const Container = () => (
+    <NavigationContainer>
+      <AppNavigation />
+    </NavigationContainer>
+  )
+
+  return withContainer(Container)
 }
 
 export const getWebRouterComponentWithMocks = componentPath => {

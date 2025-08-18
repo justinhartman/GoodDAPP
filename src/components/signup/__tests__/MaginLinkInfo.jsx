@@ -1,5 +1,5 @@
 import { createSwitchNavigator } from '@react-navigation/core'
-import { createBrowserApp } from '@react-navigation/web'
+import { NavigationContainer } from '@react-navigation/native'
 import React from 'react'
 import renderer from 'react-test-renderer'
 import { StoresWrapper, withThemeProvider } from '../../../__tests__/__util__'
@@ -8,7 +8,12 @@ import MagicLinkInfo from '../MagicLinkInfo'
 
 describe('Sign Up Magic Link Info Screen', () => {
   it('matches snapshot', async () => {
-    const WebRouter = withThemeProvider(createBrowserApp(createSwitchNavigator({ MagicLinkInfo })))
+    const Navigator = createSwitchNavigator({ MagicLinkInfo })
+    const WebRouter = withThemeProvider(() => (
+      <NavigationContainer>
+        <Navigator />
+      </NavigationContainer>
+    ))
     let component
 
     await renderer.act(

@@ -1,5 +1,5 @@
 import { createSwitchNavigator } from '@react-navigation/core'
-import { createBrowserApp } from '@react-navigation/web'
+import { NavigationContainer } from '@react-navigation/native'
 import React from 'react'
 import renderer from 'react-test-renderer'
 import { StoresWrapper, withThemeProvider } from '../../../__tests__/__util__'
@@ -10,7 +10,12 @@ import EmailConfirmation from '../EmailConfirmation'
 
 describe('EmailConfirmation', () => {
   it('matches snapshot', async () => {
-    const WebRouter = withThemeProvider(createBrowserApp(createSwitchNavigator({ EmailConfirmation })))
+    const Navigator = createSwitchNavigator({ EmailConfirmation })
+    const WebRouter = withThemeProvider(() => (
+      <NavigationContainer>
+        <Navigator />
+      </NavigationContainer>
+    ))
     let component
 
     await renderer.act(

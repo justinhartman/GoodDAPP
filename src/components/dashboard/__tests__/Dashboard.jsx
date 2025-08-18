@@ -1,34 +1,31 @@
-import { createSwitchNavigator } from '@react-navigation/core'
-import { createBrowserApp } from '@react-navigation/web'
+import { NavigationContainer } from '@react-navigation/native'
 import React from 'react'
 import renderer from 'react-test-renderer'
 
 import { StoresWrapper, withThemeProvider, withUserStorage } from '../../../__tests__/__util__'
-import { getComponentWithMocks } from './__util__'
+import { createStackNavigator, getComponentWithMocks } from './__util__'
 
 jest.setTimeout(25000)
 
-const routes = {
-  Dashboard: getComponentWithMocks('../Dashboard'),
-}
+const DashboardScreen = withThemeProvider(withUserStorage(getComponentWithMocks('../Dashboard')))
 
-const AppNavigator = createSwitchNavigator(routes)
-class AppNavigation extends React.Component {
-  static router = AppNavigator.router
+const Stack = createStackNavigator()
 
-  render() {
-    const WrappedAppNavigator = withThemeProvider(withUserStorage(AppNavigator))
-    return (
-      <StoresWrapper>
-        <WrappedAppNavigator navigation={this.props.navigation} screenProps={{ routes }} />
-      </StoresWrapper>
-    )
-  }
-}
+const AppNavigation = () => (
+  <StoresWrapper>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Dashboard" component={DashboardScreen} />
+    </Stack.Navigator>
+  </StoresWrapper>
+)
 
 describe('Dashboard', () => {
   it('matches snapshot', async () => {
-    const WebRouter = createBrowserApp(createSwitchNavigator({ AppNavigation }))
+    const WebRouter = () => (
+      <NavigationContainer>
+        <AppNavigation />
+      </NavigationContainer>
+    )
 
     let component
 

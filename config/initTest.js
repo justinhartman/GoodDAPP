@@ -30,6 +30,20 @@ jest.mock('react-native-vector-icons/lib/NativeRNVectorIcons', () => {
   return {}
 })
 
+jest.mock('@react-navigation/native', () => {
+  const React = require('react')
+
+  return {
+    NavigationContainer: ({ children, onStateChange }) => {
+      React.useEffect(() => {
+        onStateChange && onStateChange()
+      }, [onStateChange])
+
+      return React.createElement(React.Fragment, null, children)
+    },
+  }
+})
+
 if (typeof Promise.any !== 'function') {
   any.shim()
 }

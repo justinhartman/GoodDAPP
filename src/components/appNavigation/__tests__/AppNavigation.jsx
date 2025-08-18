@@ -1,6 +1,6 @@
 import React from 'react'
 import { createSwitchNavigator } from '@react-navigation/core'
-import { createBrowserApp } from '@react-navigation/web'
+import { NavigationContainer } from '@react-navigation/native'
 
 // Note: test renderer must be required after react-native.
 import renderer from 'react-test-renderer'
@@ -12,7 +12,12 @@ jest.setTimeout(30000)
 
 describe('AppNavigation', () => {
   it('matches snapshot', async () => {
-    const WebRouter = withThemeProvider(createBrowserApp(createSwitchNavigator({ AppNavigation })))
+    const Navigator = createSwitchNavigator({ AppNavigation })
+    const WebRouter = withThemeProvider(() => (
+      <NavigationContainer>
+        <Navigator />
+      </NavigationContainer>
+    ))
     let component
 
     // eslint-disable-next-line require-await
